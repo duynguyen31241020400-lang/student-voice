@@ -7,14 +7,16 @@ import {
   getApiUrl,
   googleAuthUrl,
   humanize,
-  parseDocIdFromUrl,
   sendFeedback,
   type FieldType,
   type Formality,
   type Locale,
   type PipelineResponse,
 } from "../../utils/api";
+import { bgCaptureSelection, bgGetContext } from "../../utils/background-client";
 import { pushHistory, loadHistory, type HistoryItem } from "../../utils/history";
+import { parseDocIdFromUrl } from "../../utils/doc";
+import { STORAGE, type TabContext } from "../../utils/storage-keys";
 import { DiffPreview } from "../../components/DiffPreview";
 import { MetricsCard } from "../../components/MetricsCard";
 
@@ -73,11 +75,46 @@ export default function App() {
     }
   }, []);
 
+  const syncFromBackground = useCallback(async () => {
+    const { pendingText, tabContext } = await bgGetContext();
+    if (pendingText.trim()) setInputText(pendingText);
+    if (tabContext?.docId) setDocId(tabContext.docId);
+    else await refreshTab();
+  }, [refreshTab]);
+
   useEffect(() => {
     refreshAuth();
     refreshTab();
+    void syncFromBackground();
     loadHistory().then(setHistory);
-  }, [refreshAuth, refreshTab]);
+
+    const onStorage = (
+      changes: Record<string, chrome.storage.StorageChange>,
+      area: string,
+    ) => {
+      if (area !== "session") return;
+      if (changes[STORAGE.pendingText]?.newValue != null) {
+        setInputText(String(changes[STORAGE.pendingText].newValue));
+      }
+      if (changes[STORAGE.tabContext]?.newValue != null) {
+        const ctx = changes[STORAGE.tabContext].newValue as TabContext;
+        setDocId(ctx.docId);
+      }
+    };
+    chrome.storage.onChanged.addListener(onStorage);
+    return () => chrome.storage.onChanged.removeListener(onStorage);
+  }, [refreshAuth, refreshTab, syncFromBackground]);
+
+  async function pullSelection() {
+    setError(null);
+    const text = await bgCaptureSelection();
+    if (!text.trim()) {
+      setError("Bôi đen đoạn văn trên trang trước, rồi bấm lại.");
+      return;
+    }
+    setInputText(text);
+    setSourceText(text);
+  }
 
   async function pullFromDocs() {
     if (!docId) {
@@ -114,6 +151,7 @@ export default function App() {
           preserveTerms,
           targetWords,
           locale,
+          formality: locale === "en" ? formality : "casual",
         });
       } else {
         const bl = bullets
@@ -338,15 +376,25 @@ export default function App() {
             <button
               type="button"
               className="secondary"
+              disabled={loading}
+              onClick={pullSelection}
+            >
+              Lấy bôi đen
+            </button>
+            <button
+              type="button"
+              className="secondary"
               disabled={loading || !docId}
               onClick={pullFromDocs}
             >
               Lấy từ Docs
             </button>
-            <span style={{ fontSize: 11, color: "var(--muted)" }}>
-              {docId ? `Doc: …${docId.slice(-8)}` : "Không có Docs"}
-            </span>
           </div>
+          <span style={{ fontSize: 11, color: "var(--muted)", display: "block", marginBottom: 8 }}>
+            {docId
+              ? `Google Doc …${docId.slice(-8)} — hoặc chuột phải → Humanize`
+              : "Bôi đen trên trang → Lấy bôi đen / chuột phải → Humanize"}
+          </span>
           <label>Văn AI / thô</label>
           <textarea
             value={inputText}

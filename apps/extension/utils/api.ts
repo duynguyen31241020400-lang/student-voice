@@ -134,7 +134,4 @@ export async function sendFeedback(body: {
   );
 }
 
-export function parseDocIdFromUrl(url: string): string | null {
-  const m = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
-  return m?.[1] ?? null;
-}
+export { parseDocIdFromUrl, isGoogleDocsUrl } from "./doc.js";
