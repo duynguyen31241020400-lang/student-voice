@@ -44,6 +44,23 @@ packages/metrics → Burstiness, AI-phrase heuristics
 
 ---
 
+## Đẩy lên GitHub (lần đầu)
+
+Repo local đã có commit `main`. Trên máy bạn chạy (sau khi đăng nhập GitHub một lần):
+
+```bash
+gh auth login
+gh repo create student-voice --public --source=. --remote=origin --push
+```
+
+Hoặc tạo repo trống tại [github.com/new](https://github.com/new) tên `student-voice`, rồi:
+
+```bash
+git push -u origin main
+```
+
+---
+
 ## Quick start
 
 ```bash
