@@ -1,0 +1,16 @@
+node_modules
+dist
+.output
+.wxt
+.next
+.env
+.env.local
+*.log
+.DS_Store
+coverage
+.turbo
+.data
+.vercel
+
+# Course PDFs — local style reference only, not shipped
+*.pdf

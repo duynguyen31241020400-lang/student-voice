@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0-en",
+  "persona": "sophomore_undergrad_en",
+  "register": "academic_but_casual",
+  "sentence_length": { "min": 8, "max": 32, "burstiness": "medium" },
+  "connectors": ["I think", "actually", "kind of", "so", "like", "basically"],
+  "avoid_phrases": [
+    "In conclusion,",
+    "Furthermore,",
+    "Moreover,",
+    "It is important to note",
+    "plays a crucial role",
+    "in today's world",
+    "holistic",
+    "leverage",
+    "delve into",
+    "tapestry",
+    "landscape of",
+    "robust",
+    "utilize",
+    "In summary,"
+  ],
+  "error_budget": { "typos": 0.015, "comma": 0.04, "redundancy": 0.07 },
+  "noise_level": 0.35,
+  "field": "bao_cao_mon_hoc",
+  "locale": "en"
+}

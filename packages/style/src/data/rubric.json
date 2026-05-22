@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "persona": "sv_nam2_vn",
+  "register": "hoc_thuat_vua_phai",
+  "sentence_length": { "min": 8, "max": 35, "burstiness": "medium" },
+  "connectors": ["nên là", "thực ra", "theo em", "ở đây", "em thấy", "hơi"],
+  "avoid_phrases": [
+    "Tóm lại,",
+    "Không những",
+    "trong bối cảnh hiện đại",
+    "đóng vai trò quan trọng",
+    "một cách toàn diện",
+    "bức tranh tổng thể"
+  ],
+  "error_budget": { "typos": 0.02, "comma": 0.05, "redundancy": 0.08 },
+  "noise_level": 0.35,
+  "field": "bao_cao_mon_hoc"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fs01",
+    "field": "bao_cao_mon_hoc",
+    "input": "Báo cáo phân tích thị trường cho thấy doanh nghiệp cần tối ưu hóa chiến lược marketing trong bối cảnh hiện đại. Không những vậy, số liệu còn cho thấy tăng trưởng 15%.",
+    "output": "Báo cáo nhóm em làm về thị trường — em tóm theo tài liệu môn và case công ty X. Phần marketing em không đi sâu lý thuyết quốc tế, chủ yếu nêu vì sao nhóm chọn hướng A. Số liệu 15% em lấy từ slide tuần 4 (trang 12), không tự thêm số khác."
+  },
+  {
+    "id": "fs02",
+    "field": "bao_cao_mon_hoc",
+    "input": "Dự án đã hoàn thành đúng tiến độ và đạt các KPI đề ra. Team đã phối hợp hiệu quả.",
+    "output": "Dự án nhóm em gần đúng tiến độ tuần 6–8, KPI em ghi lại ở bảng mục 3 (đủ 3/4 chỉ tiêu). Phần phối hợp thì có tuần hơi chậm vì lịch thi, sau đó mọi người chia lại việc cho kịp."
+  },
+  {
+    "id": "fs03",
+    "field": "bao_cao_mon_hoc",
+    "input": "Phân tích SWOT cho thấy điểm mạnh và điểm yếu rõ ràng. Cơ hội và thách thức cần được cân nhắc toàn diện.",
+    "output": "Phần SWOT em làm bảng như slide thầy gửi. Điểm mạnh/yếu em lấy từ khảo sát nhóm (n=12), còn cơ hội–thách thức em viết ngắn vì dữ liệu ngoài ít — em ghi rõ đó là hạn chế."
+  },
+  {
+    "id": "fs04",
+    "field": "tu_luan",
+    "input": "Em cho rằng giáo dục đại học đóng vai trò quan trọng trong việc hình thành tư duy phản biện. Tóm lại, sinh viên cần chủ động học tập.",
+    "output": "Em nghĩ đại học giúp em tập tư duy phản biện hơn là chỉ học thuộc — ví dụ môn X em phải đọc paper ngắn rồi tranh luận. Em vẫn đang quen dần, có môn em chưa theo kịp nhưng em cố làm bài nhóm để bù."
+  },
+  {
+    "id": "fs05",
+    "field": "tu_luan",
+    "input": "Công nghệ AI đang thay đổi cách học. Sinh viên nên sử dụng có trách nhiệm.",
+    "output": "AI giờ em thấy hỗ trợ tra cứu nhanh, nhưng em không paste nguyên vào bài. Em thường dùng để gợi ý dàn ý rồi tự viết lại — vì thầy có nhắc trung thực học thuật ở đầu môn."
+  },
+  {
+    "id": "fs06",
+    "field": "email",
+    "input": "Kính gửi thầy, em xin phép nộp bài muộn do hoàn cảnh gia đình. Em cam kết hoàn thành trong tuần tới.",
+    "output": "Thầy ơi, em là [Tên] lớp [Mã lớp]. Em xin lỗi vì nộp muộn bài [Tên bài] (hạn [ngày]) — tuần này nhà em có việc nên em chưa kịp hoàn thiện phần [phần cụ thể]. Em dự kiến nộp bản đủ vào [ngày/tuần], nếu thầy cho thêm thời gian em rất biết ơn ạ."
+  },
+  {
+    "id": "fs07",
+    "field": "email",
+    "input": "Em muốn đăng ký làm đồ án với thầy về chủ đề machine learning.",
+    "output": "Thầy ơi, em [Tên] — em muốn xin làm đồ án với thầy về ML (ứng dụng [lĩnh vực] em học ở môn [tên môn]). Em đã học qua môn [X] và làm project nhỏ [mô tả 1 dòng]. Thầy có slot không ạ, em gửi CV/transcript nếu thầy cần ạ."
+  },
+  {
+    "id": "fs08",
+    "field": "reflection",
+    "input": "Qua môn học em đã phát triển kỹ năng làm việc nhóm và thuyết trình. Đây là bài học quý giá.",
+    "output": "Sau môn này em thấy mình làm nhóm ổn hơn — biết chia việc sớm và ghi meeting notes. Thuyết trình thì em vẫn hồi hộp nhưng lần cuối em tập trước mirror nên đỡ hơn. Em chưa giỏi phần Q&A lắm, để kỳ sau cải thiện."
+  },
+  {
+    "id": "fs09",
+    "field": "reflection",
+    "input": "Em nhận ra thói quen trì hoãn ảnh hưởng điểm số. Em sẽ lập kế hoạch học.",
+    "output": "Em thừa nhận hay trễ deadline — đặc biệt tuần có 2 deadline thì em ưu tiên môn có điểm cao hơn, môn kia bị ảnh hưởng. Từ giữa kỳ em thử block lịch 2 buổi/tuần chỉ làm bài [môn], xem có giữ được không."
+  },
+  {
+    "id": "fs10",
+    "field": "luận_văn_ngắn",
+    "input": "Nghiên cứu sử dụng phương pháp định lượng với mẫu 200. Kết quả có ý nghĩa thống kê p<0.05.",
+    "output": "Em dùng khảo sát n=200 (phát hành 3 tuần, thu 198 hợp lệ). Phần định lượng em chạy t-test cho H1 — p=0.04 nên em báo có ý nghĩa thống kê ở mức 0.05, nhưng em cũng nêu effect size nhỏ nên không phóng đại kết luận."
+  },
+  {
+    "id": "fs11",
+    "field": "bao_cao_mon_hoc",
+    "input": "Supply chain bị gián đoạn do thiên tai. Giải pháp đề xuất là đa dạng hóa nhà cung cấp.",
+    "output": "Chuỗi cung ứng case em bị gián đoạn vì thiên tai (theo báo cáo công ty). Em đề xuất đa nguồn NCC — trong giới hạn đề tài em không có số liệu chi phí, nên em chỉ nêu ưu/nhược và hỏi thêm ở phần hỏi thầy."
+  },
+  {
+    "id": "fs12",
+    "field": "bao_cao_mon_hoc",
+    "input": "Khảo sát cho thấy 70% người dùng hài lòng. Cần cải thiện UX.",
+    "output": "Khảo sát nhóm em (n=50) có ~70% chọn mức hài lòng từ 4 trở lên — em ghi rõ thang 1–5. UX thì em ghi 3 pain point từ phỏng vấn ngắn, chưa đủ data để khẳng định toàn bộ user base."
+  },
+  {
+    "id": "fs13",
+    "field": "tu_luan",
+    "input": "Văn hóa doanh nghiệp ảnh hưởng đến hiệu suất. Leader cần gương mẫu.",
+    "output": "Em thấy văn hóa công ty ảnh hưởng mood làm việc — ví dụ case FPT/em đọc thì leader nhắc deadline nhưng vẫn cho feedback. Em không khẳng định mọi công ty giống nhau, chỉ nói trong phạm vi case nhóm chọn."
+  },
+  {
+    "id": "fs14",
+    "field": "reflection",
+    "input": "Thực tập giúp em hiểu môi trường làm việc thực tế. Em học được kỹ năng Excel.",
+    "output": "Thực tập 2 tháng em thấy khác học lý thuyết — deadline sát hơn, Excel em dùng pivot nhiều hơn ở trường. Em còn yếu phần báo cáo số cho sếp, mentor nhắc em viết ngắn gọn hơn."
+  },
+  {
+    "id": "fs15",
+    "field": "luận_văn_ngắn",
+    "input": "Tổng quan tài liệu cho thấy 3 nhóm lý thuyết chính. Em chọn lý thuyết 2.",
+    "output": "Phần tổng quan em đọc khoảng 12 paper (2018–2024), em gom 3 hướng như bảng 1. Em chọn lý thuyết 2 vì khớp biến DV ở case Việt Nam — lý thuyết 1 thiên US nên em lo bias mẫu."
+  }
+]

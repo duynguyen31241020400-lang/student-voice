@@ -1,0 +1,50 @@
+[
+  {
+    "id": "en01",
+    "field": "bao_cao_mon_hoc",
+    "input": "The market analysis demonstrates that the company must optimize its marketing strategy in the modern context. Furthermore, data shows 15% growth.",
+    "output": "Our group report on the market — I'm mostly using course slides and the case for Company X. I didn't go deep on global theory, just why we picked approach A. The 15% figure is from week 4 slide 12, I didn't add other numbers."
+  },
+  {
+    "id": "en02",
+    "field": "bao_cao_mon_hoc",
+    "input": "The project was completed on schedule and met all KPIs. The team collaborated effectively.",
+    "output": "We were roughly on track weeks 6–8; KPIs are in table 3 (3 of 4 met). Collaboration was ok but one week was slow because of exams, then we re-split tasks."
+  },
+  {
+    "id": "en03",
+    "field": "tu_luan",
+    "input": "In conclusion, higher education plays a crucial role in developing critical thinking. Students must learn proactively.",
+    "output": "I think uni helps me practice critical thinking more than memorizing — like in course X we read short papers and argue in class. I'm still getting used to it; some classes I fall behind but I try to catch up with group work."
+  },
+  {
+    "id": "en04",
+    "field": "tu_luan",
+    "input": "AI is transforming education. Students should use it responsibly.",
+    "output": "AI is useful for quick lookup for me, but I don't paste whole answers. I use it for outline ideas then rewrite — prof mentioned academic integrity week 1."
+  },
+  {
+    "id": "en05",
+    "field": "email",
+    "input": "Dear Professor, I request permission to submit late due to family circumstances. I will complete it next week.",
+    "output": "Hi Professor [Name], this is [Name] from [Class]. Sorry I'm late on [Assignment] (due [date]) — family stuff this week so I couldn't finish [part]. I plan to submit the full version by [date]. Thanks if you can allow a short extension."
+  },
+  {
+    "id": "en06",
+    "field": "reflection",
+    "input": "Through this course I developed teamwork and presentation skills. This was a valuable lesson.",
+    "output": "After this course I think group work got a bit better — we split tasks earlier and kept notes. Presentations I still get nervous but practicing in the mirror helped last time. Q&A is my weak spot for next term."
+  },
+  {
+    "id": "en07",
+    "field": "luận_văn_ngắn",
+    "input": "The study used quantitative methods with n=200. Results were statistically significant at p<0.05.",
+    "output": "I ran a survey n=200 (3 weeks, 198 valid). For H1 I used a t-test — p=0.04 so significant at 0.05, but effect size is small so I didn't overstate it in the conclusion."
+  },
+  {
+    "id": "en08",
+    "field": "bao_cao_mon_hoc",
+    "input": "SWOT analysis shows clear strengths and weaknesses. Opportunities and threats must be considered holistically.",
+    "output": "SWOT follows the prof's table format. Strengths/weaknesses from our group survey (n=12); opportunities/threats I kept short because external data was limited — I noted that as a limitation."
+  }
+]

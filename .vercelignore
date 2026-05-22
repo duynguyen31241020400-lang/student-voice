@@ -1,0 +1,5 @@
+apps/extension
+node_modules
+.git
+*.log
+.data

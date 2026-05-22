@@ -1,0 +1,43 @@
+{
+  "version": "1.1.0-en-academic",
+  "persona": "undergrad_marketing_academic_en",
+  "register": "academic_undergraduate",
+  "sentence_length": { "min": 12, "max": 38, "burstiness": "medium-low" },
+  "connectors": [
+    "Furthermore",
+    "However",
+    "In this regard",
+    "According to",
+    "This suggests that",
+    "As noted in"
+  ],
+  "avoid_phrases": [
+    "kind of",
+    "like,",
+    "basically",
+    "I think",
+    "In conclusion,",
+    "delve into",
+    "leverage",
+    "holistic",
+    "landscape of",
+    "plays a crucial role",
+    "It is important to note that"
+  ],
+  "avoid_informal": [
+    "kind of",
+    "basically",
+    "I think",
+    "so ",
+    "pretty ",
+    "a lot of",
+    "stuff",
+    "gonna",
+    "wanna"
+  ],
+  "error_budget": { "typos": 0.01, "comma": 0.03, "redundancy": 0.05 },
+  "noise_level": 0.28,
+  "field": "bao_cao_mon_hoc",
+  "locale": "en",
+  "formality": "academic"
+}

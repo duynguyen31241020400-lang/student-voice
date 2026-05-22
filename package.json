@@ -1,0 +1,25 @@
+{
+  "name": "student-voice",
+  "private": false,
+  "description": "Open-source Chrome extension + API to humanize student writing (EN/VI) — push back on AI-detection theater.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duynguyen31241020400-lang/student-voice.git"
+  },
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @student-voice/style && npm run build -w @student-voice/metrics && npm run build -w @student-voice/api && npm run build -w @student-voice/extension",
+    "dev:api": "npm run dev -w @student-voice/api",
+    "dev:extension": "npm run dev -w @student-voice/extension",
+    "build:extension:prod": "npm run build -w @student-voice/extension",
+    "test": "npm run test -w @student-voice/metrics && npm run test -w @student-voice/style && npm run test -w @student-voice/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

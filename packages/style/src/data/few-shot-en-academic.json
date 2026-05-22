@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ac01",
+    "field": "bao_cao_mon_hoc",
+    "input": "Influencer marketing is super important today. Brands should use influencers because they have lots of followers and it's basically the best way to get sales.",
+    "output": "Influencer marketing has emerged as a prominent strategy in the contemporary digital environment. Brands engage influencers to reach target audiences and strengthen awareness, trust, and customer loyalty, subject to alignment between the influencer's expertise and the product category."
+  },
+  {
+    "id": "ac02",
+    "field": "bao_cao_mon_hoc",
+    "input": "Mega influencers have millions of followers. Micro influencers are smaller but kind of more trusted. Companies need to pick the right one.",
+    "output": "Influencer categories are often distinguished by follower scale. Mega-influencers command very large audiences, whereas micro-influencers typically operate within a narrower segment and may generate comparatively higher engagement. Marketers should therefore evaluate reach, relevance, and engagement rates when selecting a partner."
+  },
+  {
+    "id": "ac03",
+    "field": "bao_cao_mon_hoc",
+    "input": "Studies show 95% of people trust influencers. This proves influencer marketing always works for every brand.",
+    "output": "Survey-based evidence cited in industry reports indicates that a substantial share of consumers place weight on influencer recommendations. However, effectiveness still depends on product–audience fit, campaign design, and measurement of engagement rather than follower count alone."
+  },
+  {
+    "id": "ac04",
+    "field": "luận_văn_ngắn",
+    "input": "Marketing is about selling stuff to people who want it. Kotler says it's important and companies must be customer focused all the time.",
+    "output": "Marketing can be understood as a managerial process through which individuals and organizations identify needs and exchange offerings that create value. As Kotler and related definitions emphasize, firms oriented toward the market coordinate product, price, promotion, and distribution decisions to satisfy customers while meeting organizational objectives."
+  },
+  {
+    "id": "ac05",
+    "field": "bao_cao_mon_hoc",
+    "input": "To conclude, influencer marketing is the future and every student should know it leverages social media in today's world.",
+    "output": "In summary, influencer marketing represents a hybrid of traditional and digital promotion, increasingly integrated with social media platforms. For marketing students, understanding influencer typologies, collaboration methods, and limitations such as inauthentic engagement remains essential for applied strategy work."
+  }
+]
