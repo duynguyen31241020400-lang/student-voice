@@ -1,8 +1,22 @@
 # Hướng xử lý khi văn vẫn “quá AI”
 
+## Decoding ISB (đã bật — trước khi finetune weights)
+
+App đã calibrate **temperature / top_p / frequency_penalty / presence_penalty** theo corpus ~10 bài ISB (faculty + student marketing). Slider **Style intensity** map:
+
+- `< 0.32` → safe  
+- `0.32–0.52` → balanced (khuyên dùng)  
+- `≥ 0.52` → bolder  
+
+File: `packages/style/src/data/decoding-isb-calibrated.json`
+
+Đây là “fine-tune” theo nghĩa **lệch phân phối token khi generate**, không đổi weights model. ROI cao hơn LoRA khi chưa có 200+ cặp bài.
+
+---
+
 ## Vì sao prompt + few-shot chưa đủ?
 
-Model chat (DeepSeek, GPT, …) được RLHF để **trôi chảy, cân bằng, ít lỗi** — trùng hướng với “văn AI”, trái với “SV năm 2 hơi gồ ghề”. Few-shot chỉ **lệch phân phối tạm**, không đổi thói quen sâu của model.
+Model chat (DeepSeek, GPT, …) được RLHF để **trôi chảy, cân bằng, ít lỗi** — trùng hướng với “văn AI”, trái với “SV năm 2 hơi gồ ghề”. Few-shot + decoding chỉ **lệch phân phối tạm**, không đổi thói quen sâu của model.
 
 ## Đã bật trên app: pipeline **hybrid** (mặc định)
 

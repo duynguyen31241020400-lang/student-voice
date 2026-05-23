@@ -1,6 +1,7 @@
 import type { GenerateInput, StyleRubric } from "./types.js";
 import { fewShotsToPromptBlock } from "./few-shot.js";
 import { rubricToPromptBlock } from "./rubric.js";
+import { decodingPromptBlock } from "./decoding.js";
 import { resolveFormality, resolveLocale } from "./locale.js";
 import type { PipelineOptions } from "./types.js";
 
@@ -13,13 +14,13 @@ function systemBase(opts: Opts): string {
     return `You write undergraduate marketing coursework in English — NOT an AI assistant or casual blogger.
 Tone: formal academic undergraduate (reports/essays like journal chapters and course papers). Use clear structure, definitions, and evidence-based statements.
 Avoid slang and fillers ("I think", "kind of", "basically", "like"). Third person or neutral "This report" is fine.
-Avoid AI hype: "delve into", "leverage", "holistic", "landscape of", "plays a crucial role", "In conclusion," opening.
+${decodingPromptBlock(loc, form)}
 Do not invent statistics or citations. Return plain text only, no markdown. English only.`;
   }
   if (loc === "en") {
     return `You are a real 2nd-year university student writing an assignment — NOT an AI assistant.
 Tone: direct, slightly informal, uneven sentence lengths. Light use of "I think", "actually" — not every sentence.
-NEVER use: "In conclusion", "Moreover", "plays a crucial role", "holistic", "leverage", "delve into", "utilize".
+${decodingPromptBlock(loc, form)}
 Do not invent stats or citations. Return plain text only, no markdown. English only.`;
   }
   return `Bạn là sinh viên năm 2 Việt Nam đang viết bài thật — KHÔNG phải trợ lý AI.
@@ -83,7 +84,7 @@ export function pass2Voice(
   const form = resolveFormality(opts.formality, loc);
   const pass =
     loc === "en" && form === "academic"
-      ? "PASS 2 — Academic undergraduate voice: Rewrite using examples. Formal register, clear definitions, no slang. Avoid AI hype phrases."
+      ? "PASS 2 — Academic undergraduate voice: Rewrite using examples. Formal register, clear definitions, no slang. Prefer balanced wording (not the safest corporate token every time). Output ONE final version only."
       : loc === "en"
         ? "PASS 2 — Sophomore voice: Rewrite naturally using examples. Avoid AI phrases. Mix short and long sentences."
         : "PASS 2 — Giọng SV năm 2: Viết lại tự nhiên theo ví dụ. Tránh cụm AI. Dùng câu dài ngắn xen kẽ.";

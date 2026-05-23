@@ -55,10 +55,14 @@ export interface HumanizeInput {
   options: PipelineOptions;
 }
 
+export type StyleTier = "safe" | "balanced" | "bolder";
+
 export interface PipelineResult {
   text: string;
   passes: { name: string; output: string }[];
   metrics: import("@student-voice/metrics").StyleMetrics;
   bandChecks: import("@student-voice/metrics").BandCheck[];
   inBand: boolean;
+  /** Decoding tier derived from noise slider (ISB-calibrated sampling) */
+  styleTier?: StyleTier;
 }

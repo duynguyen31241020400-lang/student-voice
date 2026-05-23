@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "source": "ISB UEH marketing corpus (~10 faculty + student documents). Calibrates token sampling — not full weight fine-tune.",
+  "philosophy": "less generic, more specific, still controlled, not overly creative",
+  "noiseToTier": {
+    "safeBelow": 0.32,
+    "balancedBelow": 0.52
+  },
+  "tiers": {
+    "safe": {
+      "label": "Safe — clear, presentation-ready, minimal risk",
+      "temperature": 0.65,
+      "top_p": 0.85,
+      "frequency_penalty": 0.2,
+      "presence_penalty": 0.0
+    },
+    "balanced": {
+      "label": "Balanced — natural ISB marketing undergraduate (default)",
+      "temperature": 0.75,
+      "top_p": 0.9,
+      "frequency_penalty": 0.3,
+      "presence_penalty": 0.1
+    },
+    "bolder": {
+      "label": "Bolder — less corporate cliché, still controlled",
+      "temperature": 0.85,
+      "top_p": 0.92,
+      "frequency_penalty": 0.45,
+      "presence_penalty": 0.15
+    }
+  },
+  "passes": {
+    "structure": {
+      "safe": { "temperature": 0.5, "top_p": 0.85, "frequency_penalty": 0.15, "presence_penalty": 0.0 },
+      "balanced": { "temperature": 0.55, "top_p": 0.85, "frequency_penalty": 0.2, "presence_penalty": 0.0 },
+      "bolder": { "temperature": 0.6, "top_p": 0.88, "frequency_penalty": 0.25, "presence_penalty": 0.05 }
+    },
+    "voice": {
+      "safe": { "temperature": 0.7, "top_p": 0.88, "frequency_penalty": 0.25, "presence_penalty": 0.05 },
+      "balanced": { "temperature": 0.78, "top_p": 0.9, "frequency_penalty": 0.3, "presence_penalty": 0.1 },
+      "bolder": { "temperature": 0.88, "top_p": 0.92, "frequency_penalty": 0.45, "presence_penalty": 0.15 }
+    },
+    "noise": {
+      "safe": { "temperature": 0.72, "top_p": 0.88, "frequency_penalty": 0.28, "presence_penalty": 0.08 },
+      "balanced": { "temperature": 0.8, "top_p": 0.9, "frequency_penalty": 0.35, "presence_penalty": 0.12 },
+      "bolder": { "temperature": 0.9, "top_p": 0.93, "frequency_penalty": 0.5, "presence_penalty": 0.2 }
+    },
+    "qa": {
+      "safe": { "temperature": 0.45, "top_p": 0.85, "frequency_penalty": 0.15, "presence_penalty": 0.0 },
+      "balanced": { "temperature": 0.5, "top_p": 0.85, "frequency_penalty": 0.2, "presence_penalty": 0.0 },
+      "bolder": { "temperature": 0.55, "top_p": 0.88, "frequency_penalty": 0.25, "presence_penalty": 0.05 }
+    },
+    "critic": {
+      "safe": { "temperature": 0.65, "top_p": 0.88, "frequency_penalty": 0.25, "presence_penalty": 0.05 },
+      "balanced": { "temperature": 0.75, "top_p": 0.9, "frequency_penalty": 0.35, "presence_penalty": 0.1 },
+      "bolder": { "temperature": 0.82, "top_p": 0.91, "frequency_penalty": 0.4, "presence_penalty": 0.12 }
+    }
+  },
+  "bannedGenericEn": [
+    "leverage",
+    "enhance",
+    "foster",
+    "robust",
+    "seamless",
+    "significant",
+    "holistic",
+    "utilize",
+    "delve into",
+    "plays a crucial role",
+    "landscape of"
+  ]
+}

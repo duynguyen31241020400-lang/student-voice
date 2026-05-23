@@ -17,6 +17,11 @@ import {
   passQaHumanize,
 } from "./prompts.js";
 import {
+  getPassDecoding,
+  tierFromNoise,
+  type PassKind,
+} from "./decoding.js";
+import {
   chatCompletion,
   resolveLlmConfig,
   type ChatOptions,
@@ -40,13 +45,15 @@ export function resolvePipelineMode(
 }
 
 async function runPass(
-  name: string,
+  name: PassKind,
   prompt: string,
   llm: LlmConfig | undefined,
   passes: { name: string; output: string }[],
+  noiseLevel: number,
   chatOpts?: ChatOptions,
 ): Promise<string> {
-  const output = await chatCompletion(prompt, llm, chatOpts);
+  const decoded = chatOpts ?? getPassDecoding(name, noiseLevel);
+  const output = await chatCompletion(prompt, llm, decoded);
   passes.push({ name, output });
   return output;
 }
@@ -83,11 +90,11 @@ async function maybeCriticPass(
 
   const hits = countAiPhrasesLocale(current, loc);
   current = await runPass(
-    "critic_deai",
+    "critic",
     passCriticDeAi(current, rubric, options, hits),
     llm,
     passes,
-    { temperature: 0.65 },
+    noiseLevel,
   );
 
   if (mode === "hybrid") {
@@ -150,21 +157,21 @@ export async function humanize(
     pass1StructureHumanize(input.text, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.45 },
+    noise,
   );
   const p2 = await runPass(
     "voice",
     pass2Voice(p1, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.92 },
+    noise,
   );
   let p3 = await runPass(
     "noise",
     pass3Noise(p2, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.95 },
+    noise,
   );
 
   if (mode === "hybrid") {
@@ -176,7 +183,7 @@ export async function humanize(
     passQaHumanize(input.text, p3, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.35 },
+    noise,
   );
 
   final = await maybeCriticPass(
@@ -197,6 +204,7 @@ export async function humanize(
     metrics,
     bandChecks,
     inBand: overallInBand(bandChecks),
+    styleTier: tierFromNoise(noise),
   };
 }
 
@@ -223,25 +231,25 @@ export async function generate(
   const passes: { name: string; output: string }[] = [];
 
   const p1 = await runPass(
-    "outline",
+    "structure",
     pass1StructureGenerate(input, rubric),
     cfg,
     passes,
-    { temperature: 0.5 },
+    noise,
   );
   const p2 = await runPass(
     "voice",
     pass2Voice(p1, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.92 },
+    noise,
   );
   let p3 = await runPass(
     "noise",
     pass3Noise(p2, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.95 },
+    noise,
   );
 
   if (mode === "hybrid") {
@@ -253,7 +261,7 @@ export async function generate(
     passQaGenerate(input.bullets, p3, rubric, input.options),
     cfg,
     passes,
-    { temperature: 0.35 },
+    noise,
   );
 
   final = await maybeCriticPass(
@@ -274,5 +282,6 @@ export async function generate(
     metrics,
     bandChecks,
     inBand: overallInBand(bandChecks),
+    styleTier: tierFromNoise(noise),
   };
 }

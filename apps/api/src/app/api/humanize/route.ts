@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { humanize, resolveLlmConfig } from "@student-voice/style";
+import { humanize, resolveLlmConfig, tierLabel, tierFromNoise } from "@student-voice/style";
 import type { FieldType, PipelineOptions } from "@student-voice/style";
 import { resolveFormality, resolveLocale } from "@student-voice/style";
 import { corsHeaders } from "@/lib/cors";
@@ -49,6 +49,10 @@ export async function POST(req: NextRequest) {
         pipelineMode: process.env.PIPELINE_MODE ?? "hybrid",
         locale: options.locale,
         formality: options.formality,
+        styleTier: result.styleTier ?? tierFromNoise(options.noiseLevel),
+        styleTierLabel: tierLabel(
+          result.styleTier ?? tierFromNoise(options.noiseLevel),
+        ),
         usedMock: llm.provider === "mock",
         warning:
           llm.provider === "mock"

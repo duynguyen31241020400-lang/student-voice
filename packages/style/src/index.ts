@@ -6,3 +6,4 @@ export * from "./prompts.js";
 export * from "./llm.js";
 export * from "./orchestrator.js";
 export * from "./surface-humanize.js";
+export * from "./decoding.js";

@@ -40,6 +40,8 @@ interface ApiResult {
   model?: string;
   usedMock?: boolean;
   warning?: string;
+  styleTier?: string;
+  styleTierLabel?: string;
 }
 
 const FIELDS_EN: { value: FieldType; label: string }[] = [
@@ -83,7 +85,8 @@ export default function StudentVoiceApp() {
           generate: "Write new",
           lang: "Language",
           type: "Assignment type",
-          noise: "Noise (natural variation)",
+          noise: "Style intensity (ISB decoding)",
+          noiseHelp: "Low = safe · Mid = balanced · High = bolder wording",
           terms: "Keep discipline terms",
           words: "words",
           paste: "Paste AI / draft text",
@@ -113,7 +116,8 @@ export default function StudentVoiceApp() {
           academic: "Học thuật (báo cáo)",
           casual: "Thân mật",
           type: "Loại bài",
-          noise: "Noise — độ tự nhiên",
+          noise: "Cường độ giọng (decoding ISB)",
+          noiseHelp: "Thấp = an toàn · Giữa = cân bằng · Cao = táo bạo hơn",
           terms: "Giữ thuật ngữ",
           words: "từ",
           paste: "Văn AI / thô",
@@ -133,7 +137,7 @@ export default function StudentVoiceApp() {
           disclaimer: "Trung thực học thuật. Viết mới: chỉ fact trong bullet.",
         };
   const [field, setField] = useState<FieldType>("bao_cao_mon_hoc");
-  const [noise, setNoise] = useState(0.35);
+  const [noise, setNoise] = useState(0.38);
   const [preserveTerms, setPreserveTerms] = useState(true);
   const [targetWords, setTargetWords] = useState(300);
 
@@ -373,6 +377,10 @@ export default function StudentVoiceApp() {
           value={noise}
           onChange={(e) => setNoise(Number(e.target.value))}
         />
+        <p style={{ margin: "4px 0 12px", fontSize: "0.8rem", color: "var(--muted)" }}>
+          {t.noiseHelp}
+          {result?.styleTierLabel ? ` · ${result.styleTierLabel}` : ""}
+        </p>
 
         <div className="row">
           <label className="check">

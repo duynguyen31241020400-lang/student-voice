@@ -86,6 +86,10 @@ export function resolveLlmConfig(env: NodeJS.ProcessEnv = process.env): LlmConfi
 export interface ChatOptions {
   temperature?: number;
   maxTokens?: number;
+  top_p?: number;
+  top_k?: number;
+  frequency_penalty?: number;
+  presence_penalty?: number;
 }
 
 export async function chatCompletion(
@@ -121,7 +125,11 @@ export async function chatCompletion(
           content: prompt,
         },
       ],
-      temperature: options?.temperature ?? 0.85,
+      temperature: options?.temperature ?? 0.75,
+      top_p: options?.top_p ?? 0.9,
+      ...(options?.top_k != null ? { top_k: options.top_k } : {}),
+      frequency_penalty: options?.frequency_penalty ?? 0.3,
+      presence_penalty: options?.presence_penalty ?? 0.1,
       max_tokens: options?.maxTokens ?? 4096,
     }),
   });
