@@ -18,7 +18,6 @@ Repo này **không** khuyến khích gian lận hay bịa số liệu. Nó giúp
 - **Lệch phân phối từ** khỏi văn AI an toàn (leverage, foster, seamless…)
 - Nghe như **sinh viên marketing ISB** trình bày — không như brochure
 
-Nếu trường cấm AI → tuân thủ quy chế. Còn đây là công cụ mở để tự host, tự chỉnh rubric, và tranh luận lành mạnh về **đánh giá tư duy**, không phải font chữ.
 
 ---
 
